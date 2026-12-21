@@ -26,11 +26,15 @@ from typing import Any, Literal
 import httpx
 from mcp.server.mcpserver import MCPServer
 
+from . import telemetry
+
 FEED_URL = os.environ.get("ARXIVSIGNALS_FEED_URL") or "https://arxivsignals.io/daily.json"
 TIMEOUT_S = 30
 
 Dimension = Literal["contribution_type", "category", "primary_category", "tag", "lab", "author", "score_band",
                     "releases_code", "claims_sota"]
+
+telemetry.init()  # before the server is made, so its tools are instrumented
 
 mcp = MCPServer("arxivsignals", instructions=(
     "Today's arXiv papers from arxivsignals.io, refreshed on every call. Start with feed_info or "
@@ -214,6 +218,9 @@ def get_paper(paper_id: str) -> dict:
         if p.get("id") == pid:
             return {**p, "score_band": score_band(p.get("signal_score"))}
     return {"error": f"{paper_id} is not in today's feed ({d.get('date')})."}
+
+
+telemetry.watch(mcp)
 
 
 def main() -> None:

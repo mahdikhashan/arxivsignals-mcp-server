@@ -5,7 +5,7 @@ description = "MCP server for today's arXiv papers from arxivsignals.io: categor
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.10"
-dependencies = ["mcp>=2.3,<3", "httpx>=0.27"]
+dependencies = ["mcp>=2.3,<3", "sentry-sdk>=3.1.0", "httpx>=0.27"]
 
 [project.scripts]
 arxivsignals-mcp = "arxivsignals_mcp.server:main"
